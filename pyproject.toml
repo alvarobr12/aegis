@@ -1,0 +1,36 @@
+[project]
+name = "aegis-cyber"
+dynamic = ["version"]
+description = "One AI agent attacks your local web project and another defends it. Every finding is proven, fixed and tested again."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Álvaro Blanca" }]
+keywords = ["security", "pentesting", "ai-agents", "red-team", "blue-team"]
+dependencies = [
+    "openai>=1.40.0",
+    "rich>=13.7.0",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "httpx>=0.27.0",
+    "flask>=3.0.0",
+    "prompt_toolkit>=3.0.0",
+    "psutil>=5.9.0",
+]
+
+[project.urls]
+Repository = "https://github.com/alvarobr12/aegis"
+
+[project.scripts]
+aegis = "aegis.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "aegis/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aegis"]

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.aegis_runs/
+*.sqlite
+*.db
+.DS_Store
+.aegis_work/
+.aegis/
+/tests/
+/.github/
